@@ -110,6 +110,22 @@ the most common design mistake is locking the ontology before checking the
 
 data. Items marked (verify) require live checks, not desk reasoning.
 
+Scope amendment (2026-12-30, project owner decision): two complementary test LGAs
+
+replace the single pilot-LGA design: **Byron Shire (`11350`)** (data-rich baseline
+
+pilot) and **Snowy Valleys (`17080` at selection)** (deliberately data-thin test LGA
+
+for sparse-layer coping strategies; also undergoing de-amalgamation into Tumut and
+
+Tumbarumba). Where task text below says "pilot LGA", read as Byron for volume/baseline
+
+sizing (0.6.1), and read as BOTH test LGAs for 1.2 hazard publication checks, 1.5
+
+community partner scans, and 3.2/3.3 decision-forcing demos. Thin-data coping rules
+
+live in `context.md` and `docs/thin-data-strategy.md`.
+
 ## Phase 0 — Decisions to lock before anything else
 
 ### 0.1 Trust-tier constitution & promotion policy
@@ -170,23 +186,37 @@ rule against).
 
 the decision log.
 
-### 0.3 Pilot LGA selection
+### 0.3 Test LGA selection (amended 2026-12-30: Byron + Snowy Valleys)
 
-- [ ] 0.3.1 Score 3–5 candidate LGAs against the criteria: published
+- [x] 0.3.1 Score 3–5 candidate LGAs against the criteria: published
 
 flood/bushfire layers, ≥1 engaged community org, manageable size, data
 
 publication quality. Add one non-spatial criterion: quality/availability
 
-of council service listings.
+of council service listings. (Done 2026-12-30: 5 candidates scored in
 
-- [ ] 0.3.2 For the top candidate, do a 30-minute portal check that its hazard
+`docs/pilot-lga-shortlist.md`; Snowy Valleys also verified as thin-data
 
-layers are actually downloadable (not "available on request").
+contrast LGA, deliberately selected for low layer count rather than score.)
 
-- [ ] 0.3.3 Select one LGA; record the rejected candidates and why, so
+- [x] 0.3.2 For the top candidate, do a 30-minute portal check that its hazard
 
-revisiting the choice is easy.
+layers are actually downloadable (not "available on request"). (Byron bushfire
+
+and flood GeoJSON downloads verified; Snowy Valleys flood study figure ZIP
+
+download endpoints also verified by range request, partial township coverage
+
+and mixed licences documented.)
+
+- [x] 0.3.3 Select test LGAs (scope amended by project owner from "one LGA" to
+
+two complementary test LGAs: **Byron Shire (`11350`)** and **Snowy Valleys
+
+(`17080` at selection)**); record the rejected candidates and why, so
+
+revisiting the choice is easy (`docs/pilot-lga-shortlist.md`).
 
 ### 0.4 Store split approval
 
@@ -224,7 +254,11 @@ schema shortcuts that can't survive scale-up).
 
 ### 0.6 Environments & scale envelope
 
-- [ ] 0.6.1 Estimate pilot data volumes: pilot LGA cadastre parcels, G-NAF
+- [ ] 0.6.1 Estimate pilot data volumes: BOTH test LGAs (Byron baseline and
+
+Snowy Valleys contrast — record both layer counts and per-entity geometry/triple
+
+counts): cadastre parcels, G-NAF
 
 points, ASGS areas, hazard layers → rough triple count (graph) and
 
@@ -338,11 +372,21 @@ spatial), ID scheme, and a sample extract. Fill the section 7 table
 
 with facts, not recollection.
 
-- [ ] 1.2 (verify) Confirm which hazard layers the pilot LGA actually
+- [ ] 1.2 (verify) Confirm which hazard layers EACH test LGA (Byron and
 
-publishes (flood extents, bushfire-prone land) and their license/access
+Snowy Valleys) actually publishes (flood extents, bushfire-prone land) and their
 
-path. Expect variance council to council.
+license/access path. Expect variance council to council. Record Snowy Valleys
+
+partial town-level coverage, `3rd party licence` Adelong GIS, and unresolved open
+
+BPL download path explicitly as coverage status, plus check de-amalgamation impact
+
+on source portal ownership/LGA metadata. (Preliminary live findings in
+
+`docs/pilot-lga-shortlist.md` and `docs/thin-data-strategy.md` — formal task open
+
+until confirmed and dated in source inventory table.)
 
 - [ ] 1.3 Identify the identity-spine candidates: G-NAF IDs for addresses,
 
@@ -362,7 +406,11 @@ Name a steward per module; write down their data-ownership concerns.
 
 Include a steward for the service/org module.
 
-- [ ] 1.5 Community partner scan in the pilot LGA: at least one org willing
+- [ ] 1.5 Community partner scan in EACH test LGA (Byron AND Snowy Valleys —
+
+both needed to avoid designing feedback loop only for data-rich councils): at least
+
+one org per test LGA willing
 
 to do corrections/validation — spatial AND service data (peak bodies,
 
@@ -460,17 +508,29 @@ stale-service correction, and one gap report. Time the feedback loop
 
 end to end.
 
-- [ ] 3.3 Run one agent query demo answering "which communities in the pilot
+- [ ] 3.3 Run agent query demo answering "which communities in the test
 
-LGA are exposed to flood, and what do we know about shelter capacity?"
+LGA are exposed to flood, and what do we know about shelter capacity?" in BOTH
 
-requiring both PostGIS and graph, with tier/provenance surfaced. ADD a
+test LGAs (Byron + Snowy Valleys),
+
+requiring both PostGIS and graph, with tier/provenance AND coverage status surfaced.
+
+SNOWY VALLEYS PASS CRITERION: where flood coverage is partial/licence-limited, the
+
+answer MUST state what is and is not covered and must NOT imply an unqualified
+
+"no communities are exposed to flood"; a wrong "all clear" counts as failure.
+
+ADD a
 
 non-spatial twin: "which services supporting elderly residents operate
 
 in the flood-exposed areas, and how current is that information?" —
 
-proves the graph+PostGIS join on a mixed question. This is your
+proves the graph+PostGIS join on a mixed question (run in both test LGAs, surfacing
+
+service staleness and thin-data coverage). This is your
 
 stakeholder pitch artifact.
 
@@ -536,7 +596,9 @@ item as stale the moment it's written down, and attach a re-verification
 
 date.
 
-- C4 — Representation bias. Crowdsourced data underrepresents
+- C4 — Representation bias (operational strategy: `docs/thin-data-strategy.md`,
+
+Snowy Valleys thin-data test LGA). Crowdsourced data underrepresents
 
 non-contributing groups — and non-spatial community data (service
 

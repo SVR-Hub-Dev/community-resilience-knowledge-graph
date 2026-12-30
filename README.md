@@ -3,6 +3,11 @@
 Single source of truth for community resilience in NSW, per `context.md`.
 Work items are sequenced in `todo-sequence.md`.
 
+**Test LGAs (decided 2026-12-30):** **Byron Shire (`11350`)** (data-rich baseline) and
+**Snowy Valleys (`17080` at selection)** (deliberately data-thin LGA to develop and test
+sparse-layer strategies; also de-amalgamating into Tumut and Tumbarumba). Thin-data
+strategy: `docs/thin-data-strategy.md`.
+
 ## Layout
 
 - `docker-compose.yml` — PostGIS 16-3.4 + Apache Jena Fuseki (placeholder pending 0.7.2)
@@ -13,8 +18,9 @@ Work items are sequenced in `todo-sequence.md`.
 - `queries/` — agent query contract demos (3.3)
 - `docs/` — decision log, promotion rules (draft for 0.1.5), cautions, and verified
   research drafts:
+  - `thin-data-strategy.md` (Snowy Valleys sparse-layer strategies, coverage model, de-amalgamation handling, 3.3 pass criteria)
   - `source-inventory.md` (1.1) and `identity-spine.md` (1.3)
-  - `pilot-lga-shortlist.md` (0.3.1–0.3.2 scores, live download checks, 0.3.3 draft rationale)
+  - `pilot-lga-shortlist.md` (selected test LGAs Byron + Snowy Valleys, verified scores/downloads, non-selected rationale)
   - `graph-store-shortlist.md` (0.7.2 live capability/licence checks)
   - `temporal-authority-rule.md` (0.2.1 draft) and `store-split-onepager.md` (0.4.1 draft)
 

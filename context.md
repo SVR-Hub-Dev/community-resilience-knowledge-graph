@@ -24,6 +24,29 @@ with community-contributed ground truth, consumable by AI agents and skills.
 5. CONFIDENCE: Every assertion carries confidence + assertedBy + promotion
    state. Agents must surface tier and provenance when answering.
 
+## TEST LGAs (project-owner scope decision 2026-12-30)
+
+Two complementary test LGAs replace a single-pilot design; they are chosen as
+contrasts, not ranked against one another:
+
+- **Byron Shire (ASGS LGA code `11350`)**: data-rich baseline test LGA. Rich council
+  FeatureServers, downloadable CC BY bushfire-prone-land layer, open municipal
+  amenity layers. Baseline for pilot volume estimates (0.6.1).
+- **Snowy Valleys (ASGS LGA code `17080` at selection)**: deliberately data-thin test
+  LGA — very few council-published open spatial layers, partial township-level flood
+  studies with fragmented licences, and sparse machine-readable community service
+  listings. Purpose: develop and test strategies for coping with sparse data layers
+  (`docs/thin-data-strategy.md`), where data-poor councils otherwise get either
+  confident wrong answers or excluded from SSoT benefits.
+- **Snowy Valleys de-amalgamation (in progress at 2026-12-30)**: council resolved to
+  de-amalgamate; referendum passed 29 Nov 2025 (confirmed 16 Dec 2025); Chief
+  Transition Officer appointed March 2026 to split back into **Tumut** and
+  **Tumbarumba** LGAs. Proclamation date/new LGA codes must be monitored via NSW OLG.
+  LGA boundaries and LGA codes are therefore time-varying (`validFrom`/`validTo`):
+  never store a static LGA code or council name as the sole identity of a service,
+  organisation, or place. Anchor identity on canonical URIs + address/locality/ABN
+  and compute `withinLga` dynamically via PostGIS at query valid time.
+
 ## DATA ENVIRONMENT (NSW/AU)
 
 - Abundant free authoritative baselayers exist: ABS ASGS boundaries + Census,
@@ -51,7 +74,14 @@ with community-contributed ground truth, consumable by AI agents and skills.
 - Promotion rules are written down and immutable without committee decision.
 - Conflicts: keep both assertions, tag contested. Never last-write-wins.
 - Equity: crowdsourced data underrepresents non-contributing groups; flag
-  thin-data regions, run coverage audits, steward-source seed the gaps.
+  thin-data regions, run coverage audits, steward-source seed the gaps. Snowy
+  Valleys is the designated thin-data test LGA for these mechanisms.
+- Thin-data rule (MISSING is NOT ABSENT): unpublished, licence-blocked, viewer-only,
+  or partially covered layers are explicit coverage assertions (`coverageStatus` +
+  spatial coverage footprint), never evidence that no hazard or no service exists.
+  Do not lower promotion/corroboration rules silently to compensate for low
+  submission volume in a thin-data LGA — use steward-seeded sources, independent
+  corroboration still defined by 0.1, and visible data-gap caveats.
 - Licenses and coverage claims MUST be verified at data.nsw.gov.au /
   data.gov.au before ingestion contracts are written (terms change).
 
@@ -59,6 +89,10 @@ with community-contributed ground truth, consumable by AI agents and skills.
 
 - Query canonical by default; lower tiers only when explicitly requested or
   when incident mode is active.
+- Surface layer-coverage status alongside tier/provenance in partial or thin-data
+  regions. Never phrase an absence inside partial coverage as "no communities are
+  exposed to hazard"; phrase as "none found within mapped coverage (coverage is
+  partial: ...)". See `docs/thin-data-strategy.md`.
 - When assertions conflict across tiers, present both with tier + provenance
   - timestamps; never silently resolve.
 - Spatial compute goes through the geometry skill (PostGIS), not the graph.
