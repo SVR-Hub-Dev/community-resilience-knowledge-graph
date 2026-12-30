@@ -1,0 +1,9 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<https://crkg.example.org/ontology/place>
+    a owl:Ontology ;
+    dcterms:title "Community Resilience Place Ontology" ;
+    owl:imports <https://crkg.example.org/ontology/core> ;
+    rdfs:comment "Scaffold stub; draft terms pending Phase 2.1." .

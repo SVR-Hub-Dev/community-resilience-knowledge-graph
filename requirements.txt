@@ -1,0 +1,5 @@
+rdflib
+pyshacl
+psycopg[binary]
+httpx
+pytest

@@ -1,0 +1,76 @@
+# Community Resilience Knowledge Graph (NSW)
+
+Single source of truth for community resilience in NSW, per `context.md`.
+Work items are sequenced in `todo-sequence.md`.
+
+## Layout
+
+- `docker-compose.yml` — PostGIS 16-3.4 + Apache Jena Fuseki (placeholder pending 0.7.2)
+- `ontology/` — `cr-core`, `cr-place`, `cr-infrastructure`, `cr-organisation`,
+  `cr-service`, `cr-event` `.ttl` stubs (2.1) + `ontology/shacl/`
+- `data/` — local source extracts (gitignored; see `docs/cautions.md`)
+- `pipelines/` — ingestion / diff / reconciliation (3.1, 3.1a)
+- `queries/` — agent query contract demos (3.3)
+- `docs/` — decision log, promotion rules, cautions
+
+## Setup (WSL2 / Linux)
+
+Open from the Linux filesystem (not `/mnt/c/...`) via `code .` in WSL. Docker
+Desktop must have WSL integration enabled for this distro. Keep raw extracts out
+of git (`data/` is ignored) and preserve LF line endings.
+
+### Python environment
+
+Ubuntu system Python is externally managed — always use the project venv:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Select `.venv/bin/python` as the VS Code Python interpreter.
+
+### Stores
+
+```bash
+docker compose up -d
+```
+
+- PostGIS: `localhost:55434` (user/db `crkg`, password `devonly`, PostGIS extension preloaded;
+  host port override via `POSTGRES_PORT` in `.env` — 55434 avoids clashing with 5432)
+- Fuseki: `http://localhost:3030` (placeholder image until decision 0.7.2)
+
+Apache does not publish a prebuilt official Fuseki image on Docker Hub, so
+`Dockerfile.fuseki` builds `jena-fuseki-server` 6.4.0 from Maven Central
+(checksum-verified against Maven Central) on Java 21. Compose starts a persistent TDB2 dataset at
+`/crkg` (stored in the `fuseki-data` volume). Load `cr-core.ttl` with:
+
+```bash
+curl -X POST -H 'Content-Type: text/turtle' --data-binary @ontology/cr-core.ttl \
+  http://localhost:3030/crkg/data
+```
+
+Verify PostGIS + PostGIS extension from Python:
+
+```bash
+python - <<'EOF'
+import psycopg
+with psycopg.connect("host=localhost port=55434 user=crkg password=devonly dbname=crkg") as conn:
+    print(conn.execute("SELECT PostGIS_Version()").fetchone()[0])
+EOF
+```
+
+## Git identity & line endings
+
+This clone is configured locally with:
+
+- `user.name = SVR-Hub-Dev`, `user.email = SVR-Hub-Dev@outlook.com`
+- `core.autocrlf = input` plus `.gitattributes` (`* text=auto eol=lf`)
+- SSH remote `git@github-svr-hub-dev:SVR-Hub-Dev/community-resilience-knowledge-graph.git`
+
+## Toolchain notes
+
+- Host Java is OpenJDK 17, and Fuseki runs in a container so no host JDK is needed
+  for the current scaffold. If 0.7.2 selects a host-run JVM graph store (GraphDB,
+  RDF4J, etc.), install `openjdk-21-jre` first.

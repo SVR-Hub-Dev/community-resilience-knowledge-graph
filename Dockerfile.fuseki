@@ -1,0 +1,17 @@
+FROM eclipse-temurin:21-jre
+
+ARG FUSEKI_VERSION=6.4.0
+ARG FUSEKI_JAR_URL=https://repo1.maven.org/maven2/org/apache/jena/jena-fuseki-server/${FUSEKI_VERSION}/jena-fuseki-server-${FUSEKI_VERSION}.jar
+
+RUN apt-get update && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /opt/fuseki /fuseki/databases \
+    && curl -fsSL -o /opt/fuseki/fuseki-server.jar "$FUSEKI_JAR_URL" \
+    && curl -fsSL -o /tmp/fuseki-server.jar.sha1 "${FUSEKI_JAR_URL}.sha1" \
+    && echo "$(cat /tmp/fuseki-server.jar.sha1)  /opt/fuseki/fuseki-server.jar" | sha1sum -c - \
+    && rm /tmp/fuseki-server.jar.sha1
+
+EXPOSE 3030
+
+ENTRYPOINT ["java", "-jar", "/opt/fuseki/fuseki-server.jar"]
+CMD ["--help"]

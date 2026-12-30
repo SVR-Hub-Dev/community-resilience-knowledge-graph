@@ -1,0 +1,23 @@
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_USER: crkg
+      POSTGRES_PASSWORD: devonly
+      POSTGRES_DB: crkg
+    ports: ["${POSTGRES_PORT:-55434}:5432"]
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+
+  graph:   # Fuseki placeholder store pending 0.7.2 decision
+    build:
+      context: .
+      dockerfile: Dockerfile.fuseki
+      args:
+        FUSEKI_VERSION: 6.4.0
+    command: ["--update", "--loc=/fuseki/databases", "/crkg"]
+    ports: ["3030:3030"]
+    volumes: ["fuseki-data:/fuseki/databases"]
+
+volumes:
+  pgdata:
+  fuseki-data:
