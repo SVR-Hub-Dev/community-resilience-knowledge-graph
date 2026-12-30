@@ -11,7 +11,12 @@ Work items are sequenced in `todo-sequence.md`.
 - `data/` — local source extracts (gitignored; see `docs/cautions.md`)
 - `pipelines/` — ingestion / diff / reconciliation (3.1, 3.1a)
 - `queries/` — agent query contract demos (3.3)
-- `docs/` — decision log, promotion rules, cautions
+- `docs/` — decision log, promotion rules (draft for 0.1.5), cautions, and verified
+  research drafts:
+  - `source-inventory.md` (1.1) and `identity-spine.md` (1.3)
+  - `pilot-lga-shortlist.md` (0.3.1–0.3.2 scores, live download checks, 0.3.3 draft rationale)
+  - `graph-store-shortlist.md` (0.7.2 live capability/licence checks)
+  - `temporal-authority-rule.md` (0.2.1 draft) and `store-split-onepager.md` (0.4.1 draft)
 
 ## Setup (WSL2 / Linux)
 
