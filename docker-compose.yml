@@ -14,9 +14,11 @@ services:
       dockerfile: Dockerfile.fuseki
       args:
         FUSEKI_VERSION: 6.4.0
-    command: ["--update", "--loc=/fuseki/databases", "/crkg"]
+    command: ["--conf", "/opt/fuseki/config.ttl"]
     ports: ["3030:3030"]
-    volumes: ["fuseki-data:/fuseki/databases"]
+    volumes:
+      - "fuseki-data:/fuseki/databases"
+      - "./fuseki-config.ttl:/opt/fuseki/config.ttl:ro"
 
 volumes:
   pgdata:

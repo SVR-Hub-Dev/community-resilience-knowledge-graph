@@ -1,0 +1,13 @@
+PREFIX cr: <https://crkg.example.org/ontology/core#>
+
+SELECT ?scopeKey ?layerType ?coverageStatus ?coveredScopeLabel ?checkedAt
+WHERE {
+  GRAPH ?g {
+    ?rec a cr:LayerCoverage ;
+         cr:scopeKey ?scopeKey ;
+         cr:layerType ?layerType ;
+         cr:coverageStatus ?coverageStatus ;
+         cr:coveredScopeLabel ?coveredScopeLabel ;
+         cr:checkedAt ?checkedAt .
+  }
+}

@@ -1,0 +1,18 @@
+PREFIX cr: <https://crkg.example.org/ontology/core#>
+
+SELECT ?service ?name ?tier ?promotionState ?lastConfirmed ?confidence ?assertedBy ?synthetic ?licence ?elderSupport
+WHERE {
+  VALUES ?service { __SERVICE_VALUES__ }
+  GRAPH ?g {
+    ?service a cr:Service ;
+             cr:name ?name ;
+             cr:trustTier ?tier ;
+             cr:promotionState ?promotionState ;
+             cr:lastConfirmed ?lastConfirmed .
+    OPTIONAL { ?service cr:confidence ?confidence }
+    OPTIONAL { ?service cr:assertedBy ?assertedBy }
+    OPTIONAL { ?service cr:syntheticData ?synthetic }
+    OPTIONAL { ?service cr:licence ?licence }
+    OPTIONAL { ?service cr:supportsElderlyResidents ?elderSupport }
+  }
+}

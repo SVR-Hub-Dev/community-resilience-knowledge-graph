@@ -15,10 +15,14 @@ strategy: `docs/thin-data-strategy.md`.
   `cr-service`, `cr-event` `.ttl` stubs (2.1) + `ontology/shacl/`
 - `data/` — local source extracts (gitignored; see `docs/cautions.md`)
 - `pipelines/` — ingestion / diff / reconciliation (3.1, 3.1a)
-- `queries/` — agent query contract demos (3.3)
+- `queries/` — agent query contract demos (3.3 prototype: `demo_3_3_contract.py` joins
+  PostGIS spatial checks with SPARQL provenance and graph-stored `coverageStatus`;
+  see `queries/README.md`)
 - `docs/` — decision log, promotion rules (draft for 0.1.5), cautions, and verified
   research drafts:
   - `thin-data-strategy.md` (Snowy Valleys sparse-layer strategies, coverage model, de-amalgamation handling, 3.3 pass criteria)
+  - `volume-estimates.md` (0.6.1 estimate inputs for both test LGAs — measured counts, triple/PostGIS row projections, RDF-star provenance overhead trade-off)
+  - `outreach-drafts.md` (ready-to-send council licence and community partner drafts)
   - `source-inventory.md` (1.1) and `identity-spine.md` (1.3)
   - `pilot-lga-shortlist.md` (selected test LGAs Byron + Snowy Valleys, verified scores/downloads, non-selected rationale)
   - `graph-store-shortlist.md` (0.7.2 live capability/licence checks)
@@ -50,7 +54,11 @@ docker compose up -d
 
 - PostGIS: `localhost:55434` (user/db `crkg`, password `devonly`, PostGIS extension preloaded;
   host port override via `POSTGRES_PORT` in `.env` — 55434 avoids clashing with 5432)
-- Fuseki: `http://localhost:3030` (placeholder image until decision 0.7.2)
+- Fuseki: `http://localhost:3030` (placeholder store until decision 0.7.2), configured by
+  `fuseki-config.ttl` (mounted read-only and run with `--conf /opt/fuseki/config.ttl`):
+  persistent TDB2 dataset `/crkg` at `/fuseki/databases` with endpoints
+  `/crkg/sparql` (query), `/crkg/update` (update), `/crkg/data` (Graph Store Protocol),
+  and `/crkg/shacl` (server-side SHACL validation).
 
 Apache does not publish a prebuilt official Fuseki image on Docker Hub, so
 `Dockerfile.fuseki` builds `jena-fuseki-server` 6.4.0 from Maven Central
@@ -61,6 +69,22 @@ Apache does not publish a prebuilt official Fuseki image on Docker Hub, so
 curl -X POST -H 'Content-Type: text/turtle' --data-binary @ontology/cr-core.ttl \
   http://localhost:3030/crkg/data
 ```
+
+Validate data in `/crkg` against SHACL shapes (shapes are not stored in data):
+
+```bash
+curl -s -X POST -H 'Content-Type: text/turtle' --data-binary @- \
+  'http://localhost:3030/crkg/shacl?graph=default' <<'TTL'
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+<#TestOntologyTitle> a sh:NodeShape ;
+    sh:targetClass owl:Ontology ;
+    sh:property [ sh:path dcterms:title ; sh:minCount 1 ] .
+TTL
+```
+
+(`?graph=` accepts a named-graph URI, `default` for the default graph, or `union` for union of named graphs.) Shapes posted here are not stored in `/crkg`. Core ontology schema/shape changes go through RFC per `context.md`.
 
 Verify PostGIS + PostGIS extension from Python:
 
