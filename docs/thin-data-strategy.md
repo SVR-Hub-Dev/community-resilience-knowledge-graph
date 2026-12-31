@@ -31,6 +31,7 @@ For each `(testLGA, expectedLayerType)` — e.g. flood-extent polygons, BPL poly
   - `stale` — layer ingested, but source currency exceeds threshold (e.g. study/LEP `CURRENCY_DATE` far older than hazard revision cycle, or service listing `lastConfirmed` beyond C6 window).
 
 **Rule for spatial coverage queries**: when a query asks about hazard exposure for a point/set of points in Snowy Valleys, PostGIS must test **both**:
+
 1. Intersection with available hazard polygons (`ST_Intersects` with ingested L0.5/L1 hazard geometry), AND
 2. Containment within the **mapped-coverage footprint** for that layer (`coverage_footprint` polygons for that source's study area, or full LGA polygon only when `coverageStatus = completeOpen`).
 
@@ -41,16 +42,19 @@ Points outside known coverage footprint are classified as **`coverageUnknown`**,
 When a council layer is missing or licence-blocked, walk down this ladder. **Every fallback assertion carries the tier and provenance of the source it actually came from** — a fallback is labelled, not dressed up as equivalent authority (`context.md` rules 1, 2, 5).
 
 ### Step A — Use the uniform state/national floor (present in both LGAs)
+
 - **Statutory land-use & environment context (verified open)**: NSW **EPI Land Zoning** (`mapprod3.environment.nsw.gov.au/.../EPI_Primary_Planning_Layers/MapServer/2`, CC BY on data.nsw; transform from GDA94 `4283` to GDA2020 `7844` on load), plus other public EPI protection layers where `Query`/WFS works (check capabilities). Zoning is **not** a flood or bushfire extent — use it for community-land context, never as a proxy labelled hazard.
 - **Addresses, parcels, boundaries, localities**: G-NAF (respect EULA mailout/APP rules; honour `geocodeReliability` — gap geocodes aren't parcel points), NSW Lot cadastre (`cadid` — confirm base licence given `notspecified` metadata flags), ASGS Ed4 boundaries, GNB localities / NSW Place Names Theme.
 - **Authoritative non-charity / charity organisations**: ACNC weekly register (CC BY 3.0 AU) filtered to the test LGA — remember ACNC is charity-only and withhold rules apply. Use ABN + organisation address to seed organisation identities, not LGA strings.
 - **Elevation & watercourse baselines**: ELVIS DEM (`elevation.fsdf.org.au`, verify product licence/CRS) and public hydrography/watercourse layers (SEED/state services where open) — useful for **routing/accessibility context** and **explicitly labelled L1 derived screening heuristics** (see Step C).
 
 ### Step B — Extract value from partial local sources precisely and cheaply
+
 1. **Township flood figure ZIPs (Tumut 4.35 GB, Tumbarumba 802 MB — CC BY 4.0)**:
    - Both download URLs (`/related-dataset/.../download/7_figure_layers.zip`) support **HTTP range requests** (verified `206 Partial Content`).
    - Test `remotezip` / `fsspec` range-based ZIP central-directory reading in the pipeline so we fetch **only `.shp`/`.dbf`/`.shx`/`.prj` members needed** (flood extent / planning area polygons) rather than pulling 4.35 GB blindly. If server/range behaviour is flaky, download to gitignored `data/` with resumable range requests and record SHA-256 — **never commit extracts**.
-   - On ingest, inspect `.prj` (expected GDA2020 or GDA94 — verify, don't assume) and layer schema; load selected polygons into PostGIS tagged `L0.5` (council flood study map, open licence), `validFrom`/`sourceStudyDate`, licence URL, and build a `coverage_footprint` polygon from the study boundary or convex hull of mapped figure study area. **Only the study footprint counts as covered** — do not extrapolate Tumut polygons to Adelong, Tumbarumba, or unmapped villages.
+   - Verified prototype results (2026-12-31, `pipelines/range_zip.py` + `pipelines/load_postgis.py`): range reads retrieved `FPA_extent.shp` using **1.6 MB (0.037%)** HTTP bytes for Tumut's 4.35 GB ZIP and **0.87 MB (0.108%)** for Tumbarumba's 802 MB ZIP. Caveats found: Tumut uses **Deflate64 (ZIP compression method 9)** which Python stdlib `zipfile` cannot decompress (prototype extracts a tiny synthetic single-archive containing only selected members via system `7z` — needs `7z` installed); `.prj` CRS is **GDA94 MGA Zone 55 (EPSG:28355)** (transform to `7844` via GDAL/PostGIS); each `FPA_extent.shp` has **1 polygon** (~50.8 km² Tumut, ~3.1 km² Tumbarumba); and most other `.shp` files in bundle are model meshes (`2d_code_*`) or 5 m contours (`*_5000mm_contours.shp`), not flood extents — exact target layer names matter. Confirm `FPA_extent` statutory meaning with Council before treating it as adopted FPA.
+   - On ingest, read `.prj` (never assume CRS) and transform explicitly to EPSG:7844 in PostGIS (`ST_Transform` or GDAL), loading tagged `L0.5` (council flood study map, open licence), `validFrom`/`sourceStudyDate`, licence URL, and build a `coverage_footprint` polygon from the study boundary or convex hull of mapped figure study area. **Only the study footprint counts as covered** — do not extrapolate Tumut polygons to Adelong, Tumbarumba, or unmapped villages.
 2. **Adelong and licence-blocked GIS (`3rd party licence`)**:
    - **Exclude polygons** from open ingestion until licence terms are obtained in writing.
    - **Use the open CC BY 4.0 study report for qualitative graph assertions**: e.g., an assertion that *"Adelong has a mapped flood planning area defined in the 2025 Adelong FRMS (CC BY report citation)"* stored in the **graph** with provenance, confidence, and `cr:coverageStatus = licenceBlocked` for the polygon geometry. This is a qualitative hazard-context fact, **not** a polygon in PostGIS — tag its spatial joinability as `reportOnly` so the query engine never runs spatial intersections pretending polygons exist (respects store division `context.md` #3: PostGIS owns quantitative geometry).
@@ -58,6 +62,7 @@ When a council layer is missing or licence-blocked, walk down this ladder. **Eve
    - Because statutory BPL maps are council-certified and statewide ingestion link on `portal.spatial.nsw.gov.au` requires a token, pursue: (a) direct open download link from council or SEED WFS/export in a browser session (SEED returned 503 to automated CKAN, browser may work), or (b) written council permission/link to council's current BPL dataset. Until resolved, mark BPL `coverageStatus` honestly (`notFoundPublished` / `licenceBlocked` as appropriate after 1.2 check) rather than ingesting unverified third-party ArcGIS Online reuploads of dubious currency and provenance.
 
 ### Step C — Derived L1 screening heuristics (explicitly labelled, never promoted to hazard fact)
+
 - Where statutory flood polygons are unavailable in large parts of a thin-data LGA, you *can* compute transparent **L1 derived indicators** in PostGIS — e.g., proximity to mapped watercourses + low local relief from ELVIS DEM (using existing DEM-derived flow accumulation / depression metrics or simple elevation-above-nearest-watercourse bands) — **only if**:
   - every such feature/predicate is tagged `tier = L1`, `method = cr:ElevationProximityHeuristic`, `confidence` set modestly (and formula parameters recorded in provenance),
   - it is presented as **"terrain-based flood-consideration hint (not a mapped or modelled flood extent)"**, never as L0/L0.5 flood mapping,
@@ -66,6 +71,7 @@ When a council layer is missing or licence-blocked, walk down this ladder. **Eve
 - Evaluate during Phase 0.5/3 whether derived heuristics help or confuse stakeholders — if they risk misleading emergency/community users, keep them **internal-only** for steward triage priority rather than user-facing hazard answers.
 
 ### Step D — Non-spatial seeding & community corroboration without bias
+
 - **C7 narrow scope first**: pilot **one service type** in BOTH test LGAs — **community / neighbourhood centres** (and their emergency/cooling-centre roles where officially published). This keeps Snowy Valleys and Byron comparable instead of comparing rich Byron breadth against unseeded Snowy Valleys.
 - **Seed from ABN + address + direct confirmation**: combine ACNC charity records (ABN-keyed) with local org websites (e.g., `tumutdnc.com.au` — scrape only within terms and with permission where needed) and community partner verification. Carry `lastConfirmed` and `validTo` (`cr-service` design 2.1; C6 staleness).
 - **Outreach-led corroboration (0.1 rules preserved)**: low submission volume in Snowy Valleys is expected. Trigger steward/partner outreach when items sit in `corroboration` (see `docs/promotion-rules.md` thin-data corroboration rule) — never quietly drop corroboration `N` or treat two copies of the same source as independent corroboration.
@@ -104,6 +110,7 @@ For every spatial or mixed graph+PostGIS answer (especially task **3.3**), the A
 ```
 
 Required phrasing for agents (enforce in agent skill template and check in 3.3 evaluation):
+
 - **Allowed**: *"Within mapped open flood-planning coverage around Tumut and Tumbarumba, N localities intersect mapped flood layers. Flood-planning polygon coverage is partial in Snowy Valleys (Adelong open vector licence unresolved and other areas not covered), so absence from this list does NOT mean a community is flood-free."*
 - **Forbidden**: *"Only Tumut and Tumbarumba have communities exposed to flood in Snowy Valleys"* or any bare list without the coverage caveat when `unmappedInQueryArea` is true.
 
@@ -124,5 +131,5 @@ Run identical queries and pipeline versions against both LGAs (C9: same platform
 
 1. Run task **1.2 (verify)** formally on Snowy Valleys (and Byron) and update `docs/source-inventory.md` with final dated confirmations, including any browser-verified SEED BPL export or council BPL download for Snowy Valleys.
 2. Run **1.5** outreach to Snowy Valleys organisations (Tumut & District Neighbourhood Centre; Community Foundation for Snowy Valleys Region) and Byron counterpart.
-3. Prototype in `pipelines/` a small Python script using `remotezip`/`fsspec` against the verified Tumut `/related-dataset/.../7_figure_layers.zip` URL to list `.shp` entries and their `.prj` via HTTP range requests (read-only, writes nothing to git).
+3. ~~Prototype HTTP range ZIP extraction~~ **DONE (2026-12-31)**: `pipelines/range_zip.py` (stdlib + `httpx` + system `7z` for Deflate64) implemented and run against both CC BY archives, extracting `FPA_extent.shp` into gitignored `data/snowy-valleys/` with SHA-256 manifest, and `pipelines/load_postgis.py` loaded them plus Byron bushfire polygons into PostGIS on `localhost:55434` (see README for table names and the non-publishable Byron flood scratch table).
 4. Include both test LGAs in **0.6.1** volume estimates and **3.3** demo criteria (already written into `todo-sequence.md`).

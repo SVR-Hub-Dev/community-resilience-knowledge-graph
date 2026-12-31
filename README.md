@@ -80,6 +80,52 @@ This clone is configured locally with:
 - `core.autocrlf = input` plus `.gitattributes` (`* text=auto eol=lf`)
 - SSH remote `git@github-svr-hub-dev:SVR-Hub-Dev/community-resilience-knowledge-graph.git`
 
+## Data pipelines (local dev)
+
+Prerequisites on host (both already installed here): `7z` (7-Zip, needed to decompress
+Tumut's Deflate64 ZIP method 9 members) and `ogr2ogr` (GDAL, converts shapefiles with
+datum transform GDA94 MGA55 `EPSG:28355` → GDA2020 `EPSG:7844`). All raw extracts go
+into gitignored `data/` and stay out of git.
+
+Selectively extract shapefile members from multi-GB remote ZIPs over HTTP range
+requests without downloading the full archive:
+
+```bash
+.venv/bin/python pipelines/range_zip.py "<direct-zip-url>" \
+  --extract-name "7_Figure_Layers/Figure72_FPA/commondata/FPA_extent.shp" \
+  --dest "data/snowy-valleys/tumut-fpa" \
+  --licence "Creative Commons Attribution 4.0 International" \
+  --licence-url "https://creativecommons.org/licenses/by/4.0/"
+```
+
+Measured on the CC BY 4.0 Snowy Valleys flood bundles: Tumut FPA extracted using
+**0.037%** of HTTP bytes (~1.6 MB of 4.35 GB); Tumbarumba FPA used **0.108%** (~0.87 MB
+of 802 MB). Use `--prj` to inspect projections before loading.
+
+Load Byron and Snowy Valleys layers into local PostGIS (`localhost:55434`):
+
+```bash
+.venv/bin/python pipelines/load_postgis.py   # --skip-snowy-valleys to load Byron only
+```
+
+Tables created (all geometry SRID `7844`, GiST spatial index, `run_id`, licence and
+attribution columns):
+
+- `l05_byron_bushfire_vegetation` — Byron bushfire categories, CC BY 3.0 AU (5,439 of
+  5,440 source records have geometry; upstream `OBJECTID=3` has null geometry).
+- `l05_snowy_valleys_tumut_fpa` / `l05_snowy_valleys_tumbarumba_fpa` — Snowy Valleys FPA
+  polygons, CC BY 4.0, `coverage_status = partialOpen` (township-only coverage).
+- `scratch_byron_flood_planning_licence_pending` — Byron flood polygons for **internal
+  dev testing only**, licence not yet confirmed: marked
+  `PENDING_CONFIRMATION_DO_NOT_PUBLISH`. Never expose this table through public
+  endpoints or derived outputs.
+
+## Outreach drafts (licences and community partners)
+
+Ready-to-send review drafts for council licence requests and community partner
+outreach (1.5 / C3) are in `docs/outreach-drafts.md`, with verified recipient
+addresses and timing notes. Review and send from a monitored project mailbox.
+
 ## Toolchain notes
 
 - Host Java is OpenJDK 17, and Fuseki runs in a container so no host JDK is needed

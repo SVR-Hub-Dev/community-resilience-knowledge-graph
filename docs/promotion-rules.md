@@ -8,10 +8,12 @@
 ## One-page constitution
 
 ### 1. Trust tiers and authority (inviolable invariants from `context.md`)
+
 - Every assertion is tagged with exactly one authority tier: **L0** (mirrored authoritative state/federal, read-only), **L0.5** (council-level quasi-authoritative hazard mapping, e.g. flood extents / bush fire prone land), **L1** (integrated/derived: canonical spine, cached spatial relations), **L2** (community corrections, exceptions, gaps), or **L3** (incident-time live reports — lowest authority, short retention).
 - **Never silently merge tiers.** Every assertion also carries `confidence`, `assertedBy`, `promotionState`, `validFrom`/`validTo` (valid time), transaction time (recorded time), and CC-BY/licence attribution (`0.8.4`).
 
 ### 2. Promotion thresholds (0.1.1)
+
 | Transition | Proposed rule (subject to 3.2 spike & ratification) |
 | --- | --- |
 | **Open (L2) → Staging** (`cr:Staging`) | Automated triage PASS (SHACL + spatial sanity in PostGIS + dedup) **AND ≥2 independent corroborations** *(proposed N=2; "independent" = different organisational provenance, not re-publication of the same upstream record)*. Exception: a verified steward-of-domain direct submission with corroboration count 1 can enter staging flagged `fastTrack`, logged publicly. High-`sensitivity` submissions (§5) **never auto-promote** on corroboration count alone. |
@@ -21,12 +23,14 @@
 *Tier note for committee ratification*: "Canonical" is a **promotion state** (`cr:promotionState = canonical`), not a licence to erase which trust tier an assertion came from. An L2 community assertion promoted to canonical remains tagged L2 + `cr:Canonical`, while L0 planning baselines stay L0. Confirm wording in 0.1.5 so it matches `context.md` rule 1 ("Never merge tiers silently") and rule 4 (temporal authority).
 
 **Steward roles by job title (0.1.1 — assign role-holders before ratification):**
+
 - **Spatial & Address Data Steward** — parcels, G-NAF addresses, boundaries, spatial exception triage (job title: *Spatial Data Custodian / GIS Coordinator*).
 - **Community Services & Organisations Data Steward** — `cr-service`, `cr-organisation`, staleness/freshness (`lastConfirmed`), non-charity coverage gaps (job title: *Community Services Coordinator / Sector Liaison*).
 - **Hazard & Incident Data Steward** — L0.5 hazard layers, L3 feeds, incident-mode declarations (`docs/temporal-authority-rule.md`) (job title: *Emergency Management / Resilience Data Liaison*).
 - **Ontology & Rules Custodian** — owns RFC process and schema/promotion-rule change control; **cannot** override promotion evidence alone.
 
 ### 3. Conflict rule (0.1.2)
+
 - **Both assertions are always retained**, tagged **`cr:contested`** (via an explicit `cr:Contestation` record linking the conflicting assertion IRIs — also queryable by `cr:contested` property/flag per schema choice in 2.1/2.2). **Never last-write-wins**, never delete or silently overwrite L0 when L2/L3 disagrees (`context.md` NO OVERWRITE).
 - **Resolution path owner**: the relevant Domain Data Steward by job title (§2). Escalation: unresolved after **[20 business days — proposed]** or cross-domain conflict → **Governance Committee** (with minutes recorded). Until resolved, both remain queryable and tagged contested.
 - **Query/agent contract**: when contested assertions match, the graph/API/skill must return **both**, each with tier, provenance (`assertedBy`, source URL), timestamps (`validFrom`/`validTo`, transaction time), `confidence`, and `cr:contested` status. Incident mode applies temporal authority (`0.2`) on top, explicitly labelled.
@@ -64,6 +68,7 @@ Lifecycle states (every state transition is an event with timestamp, actor/role,
 > **"No personal data in the graph, ever: the graph stores assertions about places, organisations, and services — never assertions about identifiable individuals; capability/skills inventories and vulnerability-adjacent information are consent-gated and enter only in aggregated or non-identifying pseudonymised form (and never in publicly queryable form without steward review)."**
 
 Operational enforcement (mandatory before 3.2 runs with real submissions):
+
 1. Automated PII screen at `submitted`/`triage` (regex + field denylist for personal names in person-role fields, personal mobile/email patterns, exact home-address-linked capability claims) routes suspect submissions to `restricted` quarantine — **not** the open graph — for steward purge.
 2. Purge path must delete restricted personal submissions from store AND backups on the next scheduled rotation (ties to `0.9.1`/`0.9.2`).
 3. Upstream compliance hooks: G-NAF APP requirement + no-mailout restriction; ACNC weekly withholding — honour ACNC removal/withholding signals on each weekly diff (never retain withheld records because "we already mirrored L0 once").

@@ -5,6 +5,7 @@
 ## The decision requested
 
 Approve a two-store architecture with explicit boundary ownership:
+
 - **Graph store (RDF/OWL, SHACL, SKOS, named graphs / RDF-star)** — owns **identity, semantics, provenance, qualitative relations, licences, trust tiers, and non-spatial facts**.
 - **PostGIS (PostgreSQL + PostGIS)** — owns **quantitative geometry and spatial computation only** (polygons, linework, raster footprints if needed, buffers, intersections, routing, nearest-neighbour).
 

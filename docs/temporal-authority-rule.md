@@ -37,6 +37,7 @@ Options evaluated (ties to task `0.8.3`):
 | Query parameter (`?incidentMode=true`) | Easy to test, explicit per query | Unsafe as sole mechanism: an agent or cached URL forgetting the param during an emergency silently gets planning-baseline data | Only allow an **explicit override for forensics/audit** (`?incidentModeOverride=off` restricted to steward role and logged) — never default-off reliance. |
 
 **Safety properties of the switch (recommended):**
+
 - **Staleness / heartbeat guard**: RFS feed polled every 5 minutes (respecting RFS terms, rate limits, and conditional GET/ETag); alert if feed last-modified age exceeds **60 minutes** (2× documented 30-min update cadence). If incident mode was auto-entered from a feed and feed heartbeat fails, escalate to Hazard & Incident Data Steward immediately rather than silently trusting stale L3 — freshness of L3 is part of the answer metadata.
 - **Bounded retention & TTL on incident flags**: every incident-mode activation carries `expiresAt` (default 24h rolling renewal by steward or continuing active official incident feed); expired flags revert cleanly to normal mode with an audit log entry.
 - **Explicit answer stamp**: every response carries `{ incidentModeActive, incidentScope, ruleApplied: "TA-1", queriedTiers, asOfTimestamp }`, and human/agent text answers must state the rule in plain language (e.g., *"Incident mode is active: showing current incident reports (L3); normal/planning listings (L0) shown alongside for baseline."*).

@@ -33,6 +33,7 @@ Run against this repo's running Fuseki (`docker compose up -d`):
 Observed across the shortlist: **named graphs work identically everywhere**, whereas statement-level annotation syntax is in active flux (RDF-star draft → RDF 1.2 triple terms in RDF4J 6, Jena, Oxigraph, GraphDB 12).
 
 For 2.2 and 0.7.2 testing, evaluate a **hybrid**:
+
 - **Named graphs per source / trust tier / ingestion run** for provenance, licence attribution, tier isolation, and safe snapshot rollback (aligns with `context.md` "never merge tiers silently" — named graphs keep L0, L0.5, L2, L3 physically/queryably separated).
 - **RDF-star / quoted triples inside a named graph** for assertion-level metadata (`assertedBy`, `confidence`, `promotionState`, `validFrom`/`validTo`) **only if** our 0.7.2 spike proves clean round-trip of both Turtle and SPARQL `<< >>` syntax on the chosen store version. Also verify how `pyshacl` / `jena-shacl` validate shapes targeting reified/quoted triples.
 - Do not make final store choice on SPARQL micro-benchmarks alone (C9 / 0.7.2 verify): run a **decision-forcing spike** testing our actual conflict scenario (`cr:contested` assertions coexisting with both tiers queryable) and the `3.3` agent query ("which communities in the pilot LGA are exposed to flood and lack nearby shelters/open services"), measuring latency against `0.6.2` target.
