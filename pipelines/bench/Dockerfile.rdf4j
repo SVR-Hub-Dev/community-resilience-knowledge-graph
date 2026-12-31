@@ -1,0 +1,16 @@
+FROM eclipse-temurin:25-jre
+
+ARG RDF4J_VERSION=6.1.0
+ARG JAR_URL=https://repo1.maven.org/maven2/org/eclipse/rdf4j/rdf4j-server-boot/${RDF4J_VERSION}/rdf4j-server-boot-${RDF4J_VERSION}.jar
+ARG JAR_SHA1=ad2e646960f7e3afd6c7def729b8426f1d286f39
+
+RUN apt-get update && apt-get install -y --no-install-recommends curl \
+    && rm -rf /var/lib/apt/lists/* \
+    && mkdir -p /opt/rdf4j /var/rdf4j \
+    && curl -fsSL -o /opt/rdf4j/server.jar "$JAR_URL" \
+    && echo "${JAR_SHA1}  /opt/rdf4j/server.jar" | sha1sum -c -
+
+ENV JAVA_TOOL_OPTIONS="-Dorg.eclipse.rdf4j.appdata.basedir=/var/rdf4j -Xms1g -Xmx2g"
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "/opt/rdf4j/server.jar"]

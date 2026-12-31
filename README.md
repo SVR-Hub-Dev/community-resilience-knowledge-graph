@@ -25,6 +25,7 @@ production** (0.5.1 decision 2026-12-31); migration safety rules MS-1..MS-10:
   - `thin-data-strategy.md` (Snowy Valleys sparse-layer strategies, coverage model, de-amalgamation handling, 3.3 pass criteria)
   - `volume-estimates.md` (0.6.1 estimate inputs for both test LGAs — measured counts, triple/PostGIS row projections, RDF-star provenance overhead trade-off)
   - `production-migration-safety.md` (0.5.1 production-nucleus record, 0.5.2 MS-1..MS-10 constraints, launch-readiness gates)
+  - `graph-store-spike-results.md` (0.7.2 measured benchmark: Fuseki 6.4 vs RDF4J 6.1 at 2M triples / 10 concurrent clients; reproducible script in `pipelines/bench/`)
   - `outreach-drafts.md` (ready-to-send council licence and community partner drafts)
   - `source-inventory.md` (1.1) and `identity-spine.md` (1.3)
   - `pilot-lga-shortlist.md` (selected test LGAs Byron + Snowy Valleys, verified scores/downloads, non-selected rationale)

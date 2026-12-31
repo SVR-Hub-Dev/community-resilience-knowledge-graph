@@ -292,11 +292,17 @@ and ACNC LGA counts estimated per order-of-magnitude allowance with
 
 method stated; production-nucleus sizing posture per 0.5.1.)
 
-- [ ] 0.6.2 Specify the pilot scale envelope: max concurrent users/agents,
+- [x] 0.6.2 Specify the pilot scale envelope: max concurrent users/agents,
 
 query latency target for the demo in 3.3 (e.g., <5s for the
 
-flood/shelter query).
+flood/shelter query). **Set by project owner 2026-12-31:** max **10
+
+concurrent agent clients**; **p95 < 5s** end-to-end latency target for the
+
+3.3 hybrid query; 0.7.2 store benchmark test volume ~**2M triples** in
+
+source/tier-separated named graphs plus real L0.5 layers in PostGIS.
 
 - [ ] 0.6.3 Define environments: dev / staging / production, and the promotion
 

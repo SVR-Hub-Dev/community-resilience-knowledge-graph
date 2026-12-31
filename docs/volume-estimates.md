@@ -2,7 +2,8 @@
 
 - Estimated on: **2026-12-31** (re-check after G-NAF LGA subset and Snowy Valleys BPL layer are acquired).
 - Covers tasks 0.6.1 and inputs to 0.6.2 / 0.7 sizing for **both test LGAs**: Byron Shire (`11350`) and Snowy Valleys (`17080` at selection).
-- Scope assumption per task 0.6.1 guidance: **order-of-magnitude accuracy is sufficient** ("wrong-by-2× is fine"); values are labelled **[measured live]** vs **[estimated]** with method. `0.5.1` **decided 2026-12-31: pilot infrastructure is the production nucleus** — numbers below feed production scale envelope (`0.6.2`) and production platform sizing (`0.7`), with migration safety MS-1..MS-10 applying (`docs/production-migration-safety.md`).
+- Scope assumption per task 0.6.1 guidance: **order-of-magnitude accuracy is sufficient** ("wrong-by-2× is fine"); values are labelled **[measured live]** vs **[estimated]** with method. `0.5.1` **decided 2026-12-31: pilot infrastructure is the production nucleus** — with migration safety MS-1..MS-10 applying (`docs/production-migration-safety.md`).
+- **`0.6.2` scale envelope (confirmed by project owner 2026-12-31):** max **10 concurrent agent clients**; **p95 < 5s** end-to-end latency for the 3.3 hybrid flood/hazard + service query; 0.7.2 store benchmark test load ~**2M triples** across source/tier-separated named graphs plus real L0.5 layers in PostGIS.
 
 ## 1. Entity & geometry counts (raw source rows, PostGIS vs graph)
 
