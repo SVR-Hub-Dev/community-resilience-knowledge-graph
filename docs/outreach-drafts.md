@@ -108,33 +108,44 @@ Status: **DRAFTS for you to review and send from your preferred project email** 
 
 ---
 
-## Email 4 — Community partner (Snowy Valleys): Tumut & District Neighbourhood Centre
+## Message 4 — Designated community partner (Snowy Valleys): The Resilience Hub Incorporated
 
-- **To:** `tumutdnc@bigpond.net.au` (verified on official ACNC Charity Register profile: https://www.acnc.gov.au/charity/charities/2b9d131b-38af-e811-a962-000d3ad24a0d/profile ; ABN `82 232 776 832`)
-- **Timing / location context (verified):** 173 Wynyard Street, Tumut; office hours **Tuesday–Thursday, 9:00 am–3:00 pm** (per https://tumutdnc.com.au/contact ). Mention you know they are open Tue–Thu, so it is clear you did not email expecting weekday-9–5 staffing.
-- **Suggested subject:** Local knowledge on maps and services — small Snowy Valleys community resilience pilot
+**Partner status:** designated by project owner on **2026-12-31** as the Snowy Valleys community partner.
 
-> Dear Tumut & District Neighbourhood Centre team,
+- **How to send (verified public channel):** no public organisational email or phone number is published in the HTML of their site (checked 2026-12-31). Two options:
+  1. **Send directly to your existing contact person at The Resilience Hub** (preferred if you already deal with them).
+  2. **Official Contact Us form:** https://resiliencehub.org.au/contact-us/ — paste the body below into the message box, and include the subject line as the first line of the message if the form only has name/email/message fields.
+  - Deliberately not used: a named individual's email/mobile printed in 2021 news articles — outdated and poor personal-data hygiene (C5).
+- **Organisation facts verified (checked 2026-12-31):**
+  - Website: https://resiliencehub.org.au/ and https://resiliencehub.org.au/about-us/ — independent, community-led organisation based in **Batlow** (Snowy Valleys Resilience Hub), established following the Dunns Road Bushfire (2020) recovery (from the Batlow Recovery Centre, with Resilience NSW funding). Uses an Asset Based Community Development (ABCD) approach and publishes community **Preparedness Guides** (e.g. https://resiliencehub.org.au/preparedness-guide-batlow/ ).
+  - Publicly reported meeting venue in regional notices: 37 Pioneer Street, Batlow (per Transgrid community notices; not printed on the Hub's own static pages — treat as indicative only).
+  - **ABN:** not found on public website pages or verified register results in this check — **collect their ABN from them when confirming** (needed for ABN-keyed `cr-organisation` identity per 2.1; do not guess). Not verified as an ACNC-registered charity in our search, so also note non-charity incorporated associations belong in our org spine via local URI + ABN, not ACNC alone (consistent with `identity-spine.md`).
+- **Suggested subject:** Working together on Snowy Valleys community maps and services — Community Resilience Knowledge Graph pilot
+
+> Dear The Resilience Hub team,
 >
-> I am contacting you from a small, non-commercial, open-source NSW research project building a **Community Resilience Knowledge Graph** (public repository: https://github.com/SVR-Hub-Dev/community-resilience-knowledge-graph). We are testing it in two areas: Byron Shire (which publishes many open map layers) and **Snowy Valleys**, where fewer local map layers and online service lists are openly available.
+> We would like to work with **The Resilience Hub Incorporated** as our **Snowy Valleys community partner** in a non-commercial, open-source NSW research project — the **Community Resilience Knowledge Graph** (public repository and open governance rules: https://github.com/SVR-Hub-Dev/community-resilience-knowledge-graph ).
 >
-> We specifically chose Snowy Valleys because most places in NSW do **not** have rich council GIS portals. When official map coverage is thin or partial — for example, flood study layers that mainly cover town centres — the biggest danger is a map giving confident but wrong "all clear" answers for surrounding areas. We are looking for **at least one community organisation in the Snowy Valleys region** willing to help us test that a map stays honest when data is sparse.
+> We are testing the project in two contrasting areas: Byron Shire (many open council map layers) and Snowy Valleys (far fewer openly published local layers). We chose Snowy Valleys specifically because a resilience information system must work where data is sparse, not only in well-resourced areas. Your work on disaster preparedness, local recovery, and community Preparedness Guides — and your Asset Based Community Development approach — makes your perspective especially valuable.
 >
-> What that would look like, in practical terms:
+> A specific boundary we want to state up front, because your ABCD work involves identifying community skills and capabilities:
 >
-> - An initial **20–30 minute conversation** (phone or in person — we know your office is open Tuesday–Thursday, 9 am–3 pm) to hear what kinds of local information are hardest to get right, and whether reviewing a tiny test sample is realistic for your workload.
-> - Optionally, checking **10–15 non-sensitive community-centre / community-service facts** (such as public hours, public contact details, or what local emergency/community spaces exist) and telling us where official map layers miss local hazards or gaps.
+> - **No personal data in our graph, ever (C5).** The graph never stores individual-level skill/capability inventories, personal contact details, or information about identifiable individuals. It stores only public organisational/venue facts (such as community centres, public preparedness information points, opening hours, or publicly listed services) and, at most, **aggregated/non-identifying summaries**. Individual-level assets identified through ABCD stay out of the graph entirely.
 >
-> Our commitments to participants:
+> What a small, time-boxed first step would look like:
 >
-> - **No personal data in the graph, ever.** Only organisational/public service facts and non-identifying aggregates — never information about clients, individuals' circumstances, or staff personal details.
-> - **Official sources are never overwritten.** Community observations are stored alongside them, labelled by source and date, with disagreements shown openly.
-> - **Visible status and clear reasons within ~48 hours** for anything you submit — never silent or unexplained rejection.
-> - **Neutrality on local government boundaries.** Our project takes no position on de-amalgamation; it only uses publicly proclaimed boundary geometry with dates attached.
+> - A **30-minute scoping conversation** (at a time that suits your team) to confirm what you are comfortable validating and which topic matters most locally.
+> - A first test batch of just **10–15 non-sensitive organisational/venue records** (for example, community centres, public assembly or preparedness information points referenced in preparedness guides) plus **1–2 local map-coverage gaps** you think official layers get wrong — checking both the **spatial** side (hazard/map coverage) and the **service** side (are listings current and accurate?).
 >
-> If you know another local organisation (e.g., in Tumbarumba, Adelong, or Batlow) that might be better placed for this, we would be grateful for a suggestion. No ongoing commitment or public endorsement is required.
+> How we protect partners and official sources:
 >
-> Thank you for your work in the community — we appreciate any time you can spare.
+> - **Official sources are never overwritten.** Community observations sit alongside official records with source, date, and tier labelled; disagreements are tagged openly rather than silently resolved.
+> - **Visible status and clear reasons within ~48 hours** for everything you send — including clear explanations if something cannot be accepted. We are explicitly testing that our feedback loop never goes silent.
+> - **Strict neutrality on local government boundaries and de-amalgamation.** We know the Hub is a meeting place for diverse local groups. We take no position on boundary changes and model only officially proclaimed boundaries with dates attached.
+>
+> To set up that first 30-minute chat and make sure we get our organisation records right, could you point us to the best person/role to coordinate with (an **organisational email address** is preferred for ongoing communication), confirm your **organisation's ABN**, and suggest a couple of times that suit?
+>
+> Thank you for your work in the Snowy Valleys — we are keen to build this in a way that genuinely supports, rather than burdens, community-led resilience work.
 >
 > Kind regards,
 > [Your name]
@@ -143,7 +154,8 @@ Status: **DRAFTS for you to review and send from your preferred project email** 
 
 ---
 
-## Optional follow-up list (not first wave — keep load low per C11)
+## Reserve contacts (not first wave — keep load low per C11)
 
-- **Community Foundation for Snowy Valleys Region** (https://cfsnowyvalleys.org.au/ ) — website contact form available (no verified public organisational email found in our check, so not listed as a direct address). Useful if NCOBS/TDNC are unavailable.
-- **Bellingen Shire partner hedge** (OzGREEN / Neighbourhood Centres of Bellingen Shire) — retain in reserve per `pilot-lga-shortlist.md` §4; do not approach now to avoid spreading steward capacity across three LGAs before 1.5 is tested in two.
+- **Tumut & District Neighbourhood Centre Inc** — `tumutdnc@bigpond.net.au` (ACNC-verified public email; ABN `82 232 776 832`), open Tue–Thu 9am–3pm, 173 Wynyard St, Tumut (`https://tumutdnc.com.au/contact`). Keep in reserve if an additional Snowy Valleys validation partner is needed — do not run parallel partner recruitment now that The Resilience Hub is designated.
+- **Community Foundation for Snowy Valleys Region** (https://cfsnowyvalleys.org.au/ ) — website contact form only; reserve only.
+- **Bellingen Shire partner hedge** (OzGREEN / Neighbourhood Centres of Bellingen Shire) — retain in reserve per `pilot-lga-shortlist.md` §4.

@@ -73,7 +73,7 @@ When a council layer is missing or licence-blocked, walk down this ladder. **Eve
 ### Step D — Non-spatial seeding & community corroboration without bias
 
 - **C7 narrow scope first**: pilot **one service type** in BOTH test LGAs — **community / neighbourhood centres** (and their emergency/cooling-centre roles where officially published). This keeps Snowy Valleys and Byron comparable instead of comparing rich Byron breadth against unseeded Snowy Valleys.
-- **Seed from ABN + address + direct confirmation**: combine ACNC charity records (ABN-keyed) with local org websites (e.g., `tumutdnc.com.au` — scrape only within terms and with permission where needed) and community partner verification. Carry `lastConfirmed` and `validTo` (`cr-service` design 2.1; C6 staleness).
+- **Seed from ABN + address + direct confirmation**: combine ACNC charity records (ABN-keyed where present — note designated partner The Resilience Hub Incorporated's ABN must be confirmed, and non-charity orgs get local URIs) with local org websites and community partner verification (Snowy Valleys partner: **The Resilience Hub Incorporated**, Batlow). Carry `lastConfirmed` and `validTo` (`cr-service` design 2.1; C6 staleness).
 - **Outreach-led corroboration (0.1 rules preserved)**: low submission volume in Snowy Valleys is expected. Trigger steward/partner outreach when items sit in `corroboration` (see `docs/promotion-rules.md` thin-data corroboration rule) — never quietly drop corroboration `N` or treat two copies of the same source as independent corroboration.
 - **Equity guard (C4)**: do not let Byron's higher submission volume and reputation scores dominate cross-LGA agent answers or resource allocation. Reputation is not authority; independent provenance outweighs reputation scores (`context.md` promotion pipeline). Run **coverage audits by LGA** comparing what % of populated localities / community-centre candidates are covered vs benchmark.
 
@@ -130,6 +130,6 @@ Run identical queries and pipeline versions against both LGAs (C9: same platform
 ## 7. Immediate next steps (concrete tasks to run)
 
 1. Run task **1.2 (verify)** formally on Snowy Valleys (and Byron) and update `docs/source-inventory.md` with final dated confirmations, including any browser-verified SEED BPL export or council BPL download for Snowy Valleys.
-2. Run **1.5** outreach to Snowy Valleys organisations (Tumut & District Neighbourhood Centre; Community Foundation for Snowy Valleys Region) and Byron counterpart.
+2. Confirm scope/willingness with designated Snowy Valleys partner **The Resilience Hub Incorporated** (Message 4 in `docs/outreach-drafts.md`) and run Byron partner outreach (Email 3 in `docs/outreach-drafts.md`) so **both** test LGAs have a confirmed willing partner for **1.5**.
 3. ~~Prototype HTTP range ZIP extraction~~ **DONE (2026-12-31)**: `pipelines/range_zip.py` (stdlib + `httpx` + system `7z` for Deflate64) implemented and run against both CC BY archives, extracting `FPA_extent.shp` into gitignored `data/snowy-valleys/` with SHA-256 manifest, and `pipelines/load_postgis.py` loaded them plus Byron bushfire polygons into PostGIS on `localhost:55434` (see README for table names and the non-publishable Byron flood scratch table).
 4. Include both test LGAs in **0.6.1** volume estimates and **3.3** demo criteria (already written into `todo-sequence.md`).
