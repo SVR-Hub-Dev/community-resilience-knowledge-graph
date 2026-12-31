@@ -130,6 +130,6 @@ Run identical queries and pipeline versions against both LGAs (C9: same platform
 ## 7. Immediate next steps (concrete tasks to run)
 
 1. Run task **1.2 (verify)** formally on Snowy Valleys (and Byron) and update `docs/source-inventory.md` with final dated confirmations, including any browser-verified SEED BPL export or council BPL download for Snowy Valleys.
-2. Confirm scope/willingness with designated Snowy Valleys partner **The Resilience Hub Incorporated** (Message 4 in `docs/outreach-drafts.md`) and run Byron partner outreach (Email 3 in `docs/outreach-drafts.md`) so **both** test LGAs have a confirmed willing partner for **1.5**.
+2. Snowy Valleys partner agreement with **The Resilience Hub Incorporated** is **confirmed** (collect ABN/preferred org contact via scope kickoff in Message 4). Run Byron partner outreach (Email 3 in `docs/outreach-drafts.md`) to confirm the second willing partner needed to close **1.5**.
 3. ~~Prototype HTTP range ZIP extraction~~ **DONE (2026-12-31)**: `pipelines/range_zip.py` (stdlib + `httpx` + system `7z` for Deflate64) implemented and run against both CC BY archives, extracting `FPA_extent.shp` into gitignored `data/snowy-valleys/` with SHA-256 manifest, and `pipelines/load_postgis.py` loaded them plus Byron bushfire polygons into PostGIS on `localhost:55434` (see README for table names and the non-publishable Byron flood scratch table).
 4. Include both test LGAs in **0.6.1** volume estimates and **3.3** demo criteria (already written into `todo-sequence.md`).

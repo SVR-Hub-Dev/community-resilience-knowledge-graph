@@ -110,7 +110,7 @@ Status: **DRAFTS for you to review and send from your preferred project email** 
 
 ## Message 4 — Designated community partner (Snowy Valleys): The Resilience Hub Incorporated
 
-**Partner status:** designated by project owner on **2026-12-31** as the Snowy Valleys community partner.
+**Partner status:** agreement **CONFIRMED** (project owner confirmed 2026-12-31). No need to send this as a permission request — send only if you want a written kickoff summary of scope/boundaries and to collect their ABN and preferred organisational email (or trim to a short thank-you + scope recap).
 
 - **How to send (verified public channel):** no public organisational email or phone number is published in the HTML of their site (checked 2026-12-31). Two options:
   1. **Send directly to your existing contact person at The Resilience Hub** (preferred if you already deal with them).

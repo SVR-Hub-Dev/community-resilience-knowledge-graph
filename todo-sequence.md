@@ -416,7 +416,11 @@ to do corrections/validation — spatial AND service data (peak bodies,
 
 neighbourhood centres can validate service listings). Without this,
 
-Phase 3 has no channel.
+Phase 3 has no channel. Progress note (2026-12-31): Snowy Valleys half confirmed —
+
+The Resilience Hub Incorporated has agreed (confirmed by project owner); collect ABN
+
+for org record. Still open: one willing partner in Byron Shire before ticking [x].
 
 ## Phase 2 — Firm up the design artifacts
 
