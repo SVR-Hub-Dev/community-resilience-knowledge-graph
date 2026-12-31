@@ -2,7 +2,7 @@
 
 - Estimated on: **2026-12-31** (re-check after G-NAF LGA subset and Snowy Valleys BPL layer are acquired).
 - Covers tasks 0.6.1 and inputs to 0.6.2 / 0.7 sizing for **both test LGAs**: Byron Shire (`11350`) and Snowy Valleys (`17080` at selection).
-- Scope assumption per task 0.6.1 guidance: **order-of-magnitude accuracy is sufficient** ("wrong-by-2× is fine"); values are labelled **[measured live]** vs **[estimated]** with method. `0.5.1` (throwaway vs production-nucleus) remains an open human decision and affects whether these numbers size production SLA, not the raw entity counts.
+- Scope assumption per task 0.6.1 guidance: **order-of-magnitude accuracy is sufficient** ("wrong-by-2× is fine"); values are labelled **[measured live]** vs **[estimated]** with method. `0.5.1` **decided 2026-12-31: pilot infrastructure is the production nucleus** — numbers below feed production scale envelope (`0.6.2`) and production platform sizing (`0.7`), with migration safety MS-1..MS-10 applying (`docs/production-migration-safety.md`).
 
 ## 1. Entity & geometry counts (raw source rows, PostGIS vs graph)
 
@@ -18,6 +18,7 @@
 | Non-spatial — ACNC registered charities | **~80–130** | **~40–60** | **[estimated]** national ~65.3k active ACNC charities (~2.4 per 1,000 residents; ACNC 2025-26 total 66,071 reported by ACNC) scaled by LGA population (36,113 / 14,895) with rural/regional uplift allowance. Exact LGA counts pending ACNC weekly CSV extract (data.gov.au 503 to scripted fetch). |
 | Non-spatial — C7 first-wave org type (community/neighbourhood centres) | **~10–20** orgs/services | **~10–20** orgs/services | **[estimated]** order-of-magnitude target for C7 narrow slice (both test LGAs comparable). |
 | Non-spatial — broader local community directory | ~50–200 listings (no open bulk dataset; HTML/proprietary dirs) | ~50–150 organisations (sparse HTML/PDF/directory sources) | **[estimated]** order-of-magnitude for full local community-org directory before C7 scaling. |
+| Non-spatial — one census datapack slice | **~26,000 attribute values** (~105 SA1 × ~250 selected cells) | **~15,000 attribute values** (~60 SA1 × ~250 selected cells) | **[estimated]** explicit slice: one 2021 Census General Community Profile slice (selected G01–G06 demographics/household cells, ~250 populated cells per SA1) at SA1 grain, CC BY 4.0 (subject to ABS confidentiality random adjustment). SA1 counts are order-of-magnitude from 2011 SA1 layer counts measured above — exact ASGS Ed3 SA1 counts require 2021 census datapack / Ed3 SA1 boundary check (2021 census uses ASGS Ed3, not Ed4 — see `identity-spine.md`). Approx **~2.5 domain triples per cell value** (value + concept/geography link) → **~65k Byron / ~38k SV domain triples** for this slice. |
 
 ## 2. Triple-count model (graph store)
 
@@ -31,15 +32,15 @@
 
 | Scenario | Byron domain triples | Snowy Valleys domain triples | Combined two-LGA domain triples |
 | --- | ---: | ---: | ---: |
-| **Base C7 narrow scope** (addresses + lots + verified hazard + zoning + C7 orgs/services ~20 services/LGA) | addresses 17k×20 (340k) + lots 16k×15 (240k) + hazard/zoning ~7.8k×12 (~94k) + orgs/services (~1.2k) ≈ **~0.68M** | addresses 8k×20 (160k) + lots 18.2k×15 (273k) + FPA/zoning ~283×12 (~3.4k) + orgs/services (~1.2k) ≈ **~0.44M** | **~1.12M domain triples** |
-| **Headroom envelope** (full local org directories ~200/LGA, full ACNC charities, Byron non-open flood layers cleared, Snowy Valleys BPL polygons budgeted at ~10,000 features) | ~0.68M + ~0.02M–0.05M (wider org directories / cleared flood layers) ≈ **~0.70M–0.75M** | ~0.44M + ~0.12M (10k BPL headroom × 12) ≈ **~0.55M–0.65M** | **~1.25M–1.4M domain triples** |
+| **Base scope** (addresses + lots + verified hazard + zoning + C7 orgs/services ~20 services/LGA + one SA1 census datapack slice) | addresses 340k + lots 240k + hazard/zoning ~94k + orgs/services ~1.2k + census slice ~65k ≈ **~0.74M** | addresses 160k + lots 273k + FPA/zoning ~3.4k + orgs/services ~1.2k + census slice ~38k ≈ **~0.48M** | **~1.2M domain triples** |
+| **Headroom envelope** (full local org directories ~200/LGA, full ACNC charities, Byron non-open flood layers cleared, Snowy Valleys BPL polygons budgeted at ~10,000 features) | ~0.74M + ~0.06M (wider org directories / cleared flood layers) ≈ **~0.80M** | ~0.48M + ~0.12M (10k BPL headroom × 12) ≈ **~0.60M** | **~1.4M domain triples** |
 
 **Provenance / confidence overhead (directly relevant to 2.2 and 0.7.2):**
 
 If task 2.2 attaches `assertedBy`, `confidence`, `promotionState`, `validFrom`, `validTo` via RDF-star on **every** domain triple, each triple adds **5 metadata triples** → **6× multiplier**:
-- Combined pilot triple count under 100% RDF-star on every triple: **~6.7M (base) to ~8.4M (headroom)** triples.
+- Combined pilot triple count under 100% RDF-star on every triple: **~7.2M (base) to ~8.4M (headroom)** triples.
 
-**Recommended alternative (matches `graph-store-shortlist.md` §3):** named graphs per source/run/tier carrying graph-level provenance (~10–20 triples per graph, negligible) plus **RDF-star only on assertions that can be contested or change state** (identity links, tier/contested flags, service status/attributes — roughly ~20–25% of triples) → **~1.4–2× multiplier**, giving **~1.6M–2.6M triples** total across both test LGAs.
+**Recommended alternative (matches `graph-store-shortlist.md` §3):** named graphs per source/run/tier carrying graph-level provenance (~10–20 triples per graph, negligible) plus **RDF-star only on assertions that can be contested or change state** (identity links, tier/contested flags, service status/attributes — roughly ~20–25% of triples) → **~1.4–2× multiplier**, giving **~1.7M (base) to ~2.8M (headroom)** triples total across both test LGAs.
 
 ## 3. PostGIS row/geometry count (PostGIS owns geometry)
 
@@ -53,6 +54,6 @@ If task 2.2 attaches `assertedBy`, `confidence`, `promotionState`, `validFrom`, 
 
 ## 4. Scale envelope implications for 0.6.2 and 0.7
 
-- **Pilot pair is small for modern triplestores and PostGIS**: even naive 100% RDF-star (~7–8.4M triples) is comfortably inside single-node TDB2 or RDF4J LMDB capacity on a modest 4–8 vCPU / 16 GB RAM server (GraphDB Free's 2-concurrency cap is still a licensing/concurrency constraint regardless of triple volume, not a storage limit). Recommended selective-provenance design (~1.6–2.6M triples, ~70k PostGIS geometries) is very modest.
+- **Pilot pair is small for modern triplestores and PostGIS**: even naive 100% RDF-star (~7.2–8.4M triples) is comfortably inside single-node TDB2 or RDF4J LMDB capacity on a modest 4–8 vCPU / 16 GB RAM server (GraphDB Free's 2-concurrency cap is still a licensing/concurrency constraint regardless of triple volume, not a storage limit). Recommended selective-provenance design (~1.7–2.8M triples, ~70–78k PostGIS geometries) is very modest.
 - **Spatial hand-off is cheap if indexed**: keep `entity_iri` (unique/btree) and `GIST(geom)` indexes in PostGIS. For 3.3 queries ("which communities exposed to flood lack shelter"), bounding spatial candidates to the LGA or flood envelope via PostGIS first (returning tens–hundreds of IRIs) and then running graph provenance/tier queries on those IRIs should comfortably beat a `<5s` demo latency target — **must be benchmarked in 3.3 on the chosen 0.7 platform (C9)** rather than assumed.
 - **Thin-data contrast is structural, not volume-scarcity**: Snowy Valleys has *more* cadastral lots (18.2k vs 16k) and ~half the addresses (~8k vs ~17k), yet only **2 open hazard L0.5 polygons ingested** versus **5,439** in Byron. Graph size therefore scales mostly with uniform baselayers; *uncertainty and coverage gaps*, not missing parcel triples, dominate Snowy Valleys query risk. Size SLAs and evaluation around **coverage transparency and correct gap signalling**, not triple throughput alone.

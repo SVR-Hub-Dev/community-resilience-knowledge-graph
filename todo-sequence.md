@@ -240,21 +240,39 @@ boundary (e.g., GeoSPARQL ↔ PostGIS hand-off for spatial queries).
 
 ### 0.5 Pilot-vs-production decision
 
-- [ ] 0.5.1 Decide explicitly: is the pilot LGA infrastructure a throwaway
+- [x] 0.5.1 Decide explicitly: is the pilot LGA infrastructure a throwaway
 
 spike or the nucleus of production? This drives 0.6 sizing and is
 
-expensive to reverse.
+expensive to reverse. **DECIDED 2026-12-31 by project owner: pilot
 
-- [ ] 0.5.2 If production-nucleus: set a migration-safety constraint (no
+infrastructure IS the nucleus of production** (recorded in `context.md`,
 
-schema shortcuts that can't survive scale-up).
+`docs/production-migration-safety.md`, and `docs/decision-log.md`). Public
+
+launch still subject to launch-readiness gates in section 3 of that doc.
+
+- [x] 0.5.2 If production-nucleus: set a migration-safety constraint (no
+
+schema shortcuts that can't survive scale-up). **Set 2026-12-31: MS-1..MS-10**
+
+in `docs/production-migration-safety.md` (SSoT-minted stable IRIs with
+
+external IDs as temporal properties, RFC versioning + `owl:deprecated`,
+
+transaction-time versioning + atomic named-graph publish, expand–
+
+migrate–contract DDL, explicit CRS + dynamic spatial LGA membership,
+
+diff refresh with run manifests + tested rollback, DB-enforced sensitivity
+
+and licence gates, proven restore drills, portable store adapter layer).
 
 ## Phase 0.5 — Infrastructure & deployment decisions
 
 ### 0.6 Environments & scale envelope
 
-- [ ] 0.6.1 Estimate pilot data volumes: BOTH test LGAs (Byron baseline and
+- [x] 0.6.1 Estimate pilot data volumes: BOTH test LGAs (Byron baseline and
 
 Snowy Valleys contrast — record both layer counts and per-entity geometry/triple
 
@@ -266,7 +284,13 @@ geometry count (PostGIS). Include non-spatial volumes: council service
 
 listings, ACNC orgs active in LGA, one census datapack slice. One page;
 
-wrong-by-2× is fine, order-of-magnitude is not.
+wrong-by-2× is fine, order-of-magnitude is not. (Done 2026-12-31 —
+
+`docs/volume-estimates.md`; live lot/hazard/zoning counts measured, G-NAF
+
+and ACNC LGA counts estimated per order-of-magnitude allowance with
+
+method stated; production-nucleus sizing posture per 0.5.1.)
 
 - [ ] 0.6.2 Specify the pilot scale envelope: max concurrent users/agents,
 

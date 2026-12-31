@@ -47,6 +47,30 @@ contrasts, not ranked against one another:
   organisation, or place. Anchor identity on canonical URIs + address/locality/ABN
   and compute `withinLga` dynamically via PostGIS at query valid time.
 
+## PRODUCTION POSTURE (0.5.1 decision 2026-12-31)
+
+Pilot infrastructure IS the **nucleus of production** (project-owner decision,
+task 0.5.1). Migration safety is therefore mandatory from the start (task 0.5.2):
+no identity, schema, or store shortcuts that cannot survive scale-up or engine
+upgrade. Binding rules MS-1..MS-10 are written down in
+`docs/production-migration-safety.md`; highlights:
+- Canonical entity IRIs never encode mutable attributes (LGA code, council name,
+  postcode, suburb string) or unverified-persistence external IDs. External IDs
+  (G-NAF PID, `cadid`, ABN, ASGS code) attach as time-bounded identifier properties
+  on stable SSoT-minted entity IRIs; split/merge lineage explicit, history kept.
+- Core ontology changes via RFC with `owl:deprecated` across N releases; PostGIS
+  schema changes follow expand–migrate–contract; no in-place destructive rewrites
+  of assertion history (transaction-time versioning + `run_id`).
+- Named-graph staging → validate → atomic publish for graph loads; idempotent diff
+  refresh with run manifests and manifest-based rollback; coordinated graph+PostGIS
+  backups proven by restore drills (C10) before public traffic.
+- Sensitivity separation by named graph and PostGIS schema grants (not just query
+  filters); licence-gate check before publishing any run (no unverified licences).
+
+Production-nucleus architecture does NOT waive external launch-readiness gates
+(licences C3, 0.1.5 policy ratification, 0.2 temporal rule sign-off, 1.5 Byron
+partner, 0.7 platform and 0.8/0.9 access & backup decisions).
+
 ## DATA ENVIRONMENT (NSW/AU)
 
 - Abundant free authoritative baselayers exist: ABS ASGS boundaries + Census,

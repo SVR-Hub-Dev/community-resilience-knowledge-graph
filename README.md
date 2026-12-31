@@ -6,7 +6,9 @@ Work items are sequenced in `todo-sequence.md`.
 **Test LGAs (decided 2026-12-30):** **Byron Shire (`11350`)** (data-rich baseline) and
 **Snowy Valleys (`17080` at selection)** (deliberately data-thin LGA to develop and test
 sparse-layer strategies; also de-amalgamating into Tumut and Tumbarumba). Thin-data
-strategy: `docs/thin-data-strategy.md`.
+strategy: `docs/thin-data-strategy.md`. Pilot infrastructure is the **nucleus of
+production** (0.5.1 decision 2026-12-31); migration safety rules MS-1..MS-10:
+`docs/production-migration-safety.md`.
 
 ## Layout
 
@@ -22,6 +24,7 @@ strategy: `docs/thin-data-strategy.md`.
   research drafts:
   - `thin-data-strategy.md` (Snowy Valleys sparse-layer strategies, coverage model, de-amalgamation handling, 3.3 pass criteria)
   - `volume-estimates.md` (0.6.1 estimate inputs for both test LGAs — measured counts, triple/PostGIS row projections, RDF-star provenance overhead trade-off)
+  - `production-migration-safety.md` (0.5.1 production-nucleus record, 0.5.2 MS-1..MS-10 constraints, launch-readiness gates)
   - `outreach-drafts.md` (ready-to-send council licence and community partner drafts)
   - `source-inventory.md` (1.1) and `identity-spine.md` (1.3)
   - `pilot-lga-shortlist.md` (selected test LGAs Byron + Snowy Valleys, verified scores/downloads, non-selected rationale)
